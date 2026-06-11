@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>*</members>
+        <name>ApexClass</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>ApexComponent</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>ApexPage</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>ApexTestSuite</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>ApexTrigger</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>AuraDefinitionBundle</name>
+    </types>
+    <types>
+        <members>Vibrant_Sales</members>
+        <members>Vibrant_Service</members>
+        <name>CustomApplication</name>
+    </types>
+    <types>
+        <members>Opportunity.Product_Name__c</members>
+        <members>Product2.Model__c</members>
+        <members>Product2.Product_Group__c</members>
+        <members>ProductDefaultMapping__mdt.Finished_Good_Value__c</members>
+        <members>ProductDefaultMapping__mdt.Product_Group_Name__c</members>
+        <name>CustomField</name>
+    </types>
+    <types>
+        <members>ProductDefaultMapping.Asphalt_Batch_Mix_Plant</members>
+        <members>ProductDefaultMapping.Asphalt_Drum_Mix_Plant</members>
+        <members>ProductDefaultMapping.Concrete_Batching_Plant</members>
+        <name>CustomMetadata</name>
+    </types>
+    <types>
+        <members>Product_Group__c</members>
+        <members>ProductDefaultMapping__mdt</members>
+        <name>CustomObject</name>
+    </types>
+    <types>
+        <members>Vibrant_Lead_Record_Page</members>
+        <members>Vibrant_Account_Record_Page</members>
+        <members>Vibrant_Contact_Record_Page</members>
+        <members>Vibrant_Opportunity_Record_Page</members>
+        <members>Vibrant_Opportunity_Product_Record_Page</members>
+        <members>Vibrant_Quote_Record_Page</members>
+        <members>Vibrant_Quote_Line_Item_Record_Page</members>
+        <name>FlexiPage</name>
+    </types>
+    <types>
+        <members>Lead-Vibrant Lead Layout</members>
+        <members>Account-Vibrant Account Layout</members>
+        <members>Contact-Vibrant Contact Layout</members>
+        <members>Opportunity-Vibrant Opportunity Layout</members>
+        <members>OpportunityLineItem-Vibrant Opportunity Product Layout</members>
+        <members>Quote-Vibrant Quote Layout</members>
+        <members>QuoteLineItem-Vibrant Quote Line Item Layout</members>
+        <name>Layout</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>LightningComponentBundle</name>
+    </types>
+    <types>
+        <members>Admin</members>
+        <name>Profile</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>StaticResource</name>
+    </types>
+    <version>66.0</version>
+</Package>

@@ -1,0 +1,362 @@
+<template>
+    <div class="configurator-wrapper">
+
+        <!-- Header -->
+        <div class="configurator-header">
+            <div class="header-content">
+                <lightning-icon icon-name="standard:product" size="medium" class="header-icon"></lightning-icon>
+                <div>
+                    <h2 class="header-title">Product Configurator</h2>
+                    <p class="header-subtitle">Configure products and models for this opportunity</p>
+                </div>
+            </div>
+            <div class="step-indicator">
+                <div class={step1ContainerClass}>
+                    <div class={step1CircleClass}>1</div>
+                    <span class={step1LabelClass}>Select Models</span>
+                </div>
+                <div class="step-connector"></div>
+                <div class={step2ContainerClass}>
+                    <div class={step2CircleClass}>2</div>
+                    <span class={step2LabelClass}>Review &amp; Confirm</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Global Spinner -->
+        <template if:true={isLoading}>
+            <div class="spinner-overlay">
+                <lightning-spinner alternative-text="Loading..." size="medium" variant="brand"></lightning-spinner>
+            </div>
+        </template>
+
+        <!-- Error Banner -->
+        <template if:true={error}>
+            <div class="error-banner">
+                <lightning-icon icon-name="utility:error" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                {error}
+            </div>
+        </template>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- STEP 1: Product & Model Selection       -->
+        <!-- ═══════════════════════════════════════ -->
+        <template if:true={isStep1}>
+            <div class="step-content">
+
+                <!-- Empty State -->
+                <template if:false={hasProducts}>
+                    <div class="empty-state">
+                        <div class="empty-icon-wrap">
+                            <lightning-icon icon-name="utility:product_workspace" size="large" variant="inverse"></lightning-icon>
+                        </div>
+                        <p class="empty-title">No Products Added</p>
+                        <p class="empty-subtitle">Search for a product below to get started.</p>
+                    </div>
+                </template>
+
+                <!-- Product Sections -->
+                <template if:true={hasProducts}>
+                    <div class="sections-wrapper">
+
+                        <!-- ── Finished Good Section ── -->
+                        <template if:true={hasDefaultProducts}>
+                            <div class="section-header section-header-default">
+                                <lightning-icon icon-name="utility:product_workspace" size="x-small"></lightning-icon>
+                                &nbsp;Finished Good
+                                <span class="section-count section-count-default">{defaultCount}</span>
+                            </div>
+                            <div class="product-list">
+                                <template for:each={defaultProductRows} for:item="row">
+                                    <div key={row.id} class={row.rowClass}>
+                                        <div class="product-row-left">
+                                            <div class={row.badgeClass}>
+                                                <lightning-icon icon-name="standard:product" size="small"></lightning-icon>
+                                            </div>
+                                            <div class="product-info">
+                                                <span class="product-group-name">{row.groupName}</span>
+                                                <span class="product-code" if:true={row.hasModels}>
+                                                    {row.modelCount} model(s) available
+                                                </span>
+                                                <span class="product-code" if:false={row.hasModels}>
+                                                    No models found
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="product-row-middle">
+                                            <lightning-combobox
+                                                label="Model"
+                                                value={row.selectedModelId}
+                                                placeholder="-- Select Model --"
+                                                options={row.modelOptions}
+                                                data-id={row.id}
+                                                onchange={handleModelChange}
+                                                required
+                                                class="model-combobox">
+                                            </lightning-combobox>
+                                        </div>
+                                        <div class="product-row-right">
+                                            <lightning-button-icon
+                                                icon-name="utility:delete"
+                                                variant="bare"
+                                                size="medium"
+                                                alternative-text="Remove"
+                                                tooltip="Remove product"
+                                                data-id={row.id}
+                                                onclick={handleRemoveProduct}
+                                                class="remove-btn">
+                                            </lightning-button-icon>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+
+                        <!-- ── Additional Components Section ── -->
+                        <template if:true={hasAdditionalProducts}>
+                            <div class="section-header section-header-additional">
+                                <lightning-icon icon-name="utility:add_file" size="x-small"></lightning-icon>
+                                &nbsp;Additional Components
+                                <span class="section-count section-count-additional">{additionalCount}</span>
+                            </div>
+                            <div class="product-list">
+                                <template for:each={additionalProductRows} for:item="row">
+                                    <div key={row.id} class={row.rowClass}>
+                                        <div class="product-row-left">
+                                            <div class={row.badgeClass}>
+                                                <lightning-icon icon-name="standard:product" size="small"></lightning-icon>
+                                            </div>
+                                            <div class="product-info">
+                                                <span class="product-group-name">{row.groupName}</span>
+                                                <span class="product-code" if:true={row.hasModels}>
+                                                    {row.modelCount} model(s) available
+                                                </span>
+                                                <span class="product-code" if:false={row.hasModels}>
+                                                    No models found
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="product-row-middle">
+                                            <lightning-combobox
+                                                label="Model"
+                                                value={row.selectedModelId}
+                                                placeholder="-- Select Model --"
+                                                options={row.modelOptions}
+                                                data-id={row.id}
+                                                onchange={handleModelChange}
+                                                required
+                                                class="model-combobox">
+                                            </lightning-combobox>
+                                        </div>
+                                        <div class="product-row-right">
+                                            <lightning-button-icon
+                                                icon-name="utility:delete"
+                                                variant="bare"
+                                                size="medium"
+                                                alternative-text="Remove"
+                                                tooltip="Remove product"
+                                                data-id={row.id}
+                                                onclick={handleRemoveProduct}
+                                                class="remove-btn">
+                                            </lightning-button-icon>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+
+                    </div>
+                </template>
+
+                <!-- Search / Add Panel -->
+                <div class="add-panel">
+                    <div class="add-panel-title">
+                        <lightning-icon icon-name="utility:search" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                        Add Product / Component
+                    </div>
+                    <div class="search-container">
+                        <lightning-input
+                            type="search"
+                            label="Search Product"
+                            value={searchTerm}
+                            placeholder="Type at least 2 characters to search..."
+                            onchange={handleSearchInput}
+                            onfocus={handleSearchFocus}
+                            onblur={handleSearchBlur}
+                            variant="label-hidden"
+                            class="search-input">
+                        </lightning-input>
+
+                        <template if:true={showSearchDropdown}>
+                            <div class="search-dropdown">
+
+                                <template if:true={isSearching}>
+                                    <div class="search-loading">
+                                        <lightning-spinner size="x-small" alternative-text="Searching"></lightning-spinner>
+                                        &nbsp;Searching...
+                                    </div>
+                                </template>
+
+                                <template if:true={hasSearchResults}>
+                                    <template for:each={filteredSearchResults} for:item="result">
+                                        <div key={result.Id}
+                                             class="search-result-item"
+                                             data-id={result.Id}
+                                             data-name={result.Name}
+                                             onmousedown={handleSearchResultClick}>
+                                            <lightning-icon icon-name="standard:product" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                                            {result.Name}
+                                        </div>
+                                    </template>
+                                </template>
+
+                                <template if:true={showAllAdded}>
+                                    <div class="search-no-results">All matching products are already in the list</div>
+                                </template>
+
+                                <template if:true={showNoResults}>
+                                    <div class="search-no-results">No products found</div>
+                                </template>
+
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Step 1 Footer -->
+            <div class="configurator-footer">
+                <lightning-button label="Cancel" onclick={handleCancel} class="footer-cancel"></lightning-button>
+                <div class="footer-right">
+                    <span class="validation-hint" if:true={showValidationHint}>
+                        <lightning-icon icon-name="utility:warning" size="x-small" variant="warning"></lightning-icon>
+                        &nbsp;Select a model for each product
+                    </span>
+                    <lightning-button
+                        label="Next: Review Pricing"
+                        variant="brand"
+                        icon-name="utility:forward"
+                        icon-position="right"
+                        onclick={handleNext}
+                        disabled={isNextDisabled}>
+                    </lightning-button>
+                </div>
+            </div>
+        </template>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- STEP 2: Price Review & Confirm          -->
+        <!-- ═══════════════════════════════════════ -->
+        <template if:true={isStep2}>
+            <div class="step-content step2-content">
+
+                <!-- Summary Cards -->
+                <div class="summary-cards">
+                    <div class="summary-card">
+                        <span class="summary-label">Products Selected</span>
+                        <span class="summary-value">{productCount}</span>
+                    </div>
+                    <div class="summary-card summary-card-highlight">
+                        <span class="summary-label">Grand Total</span>
+                        <span class="summary-value">
+                            <lightning-formatted-number format-style="currency"
+                                value={grandTotal}
+                                currency-code={currencyCode}>
+                            </lightning-formatted-number>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Price Table -->
+                <div class="price-table-wrap">
+                    <table class="price-table">
+                        <thead>
+                            <tr>
+                                <th class="col-product">Product</th>
+                                <th class="col-type">Type</th>
+                                <th class="col-model">Model</th>
+                                <th class="col-price">Unit Price</th>
+                                <th class="col-qty">Qty</th>
+                                <th class="col-total">Line Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={reviewRows} for:item="row">
+                                <tr key={row.id} class="price-row">
+                                    <td class="col-product">
+                                        <div class="product-cell">
+                                            <lightning-icon icon-name="standard:product" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                                            {row.groupName}
+                                        </div>
+                                    </td>
+                                    <td class="col-type">
+                                        <span class={row.typeBadgeClass}>{row.typeLabel}</span>
+                                    </td>
+                                    <td class="col-model">
+                                        <span class="model-badge">{row.selectedModelName}</span>
+                                    </td>
+                                    <td class="col-price">
+                                        <lightning-formatted-number format-style="currency"
+                                            value={row.unitPrice}
+                                            currency-code={currencyCode}>
+                                        </lightning-formatted-number>
+                                    </td>
+                                    <td class="col-qty">
+                                        <lightning-input
+                                            type="number"
+                                            value={row.quantity}
+                                            min="1"
+                                            step="1"
+                                            data-id={row.id}
+                                            onchange={handleQuantityChange}
+                                            label="Qty"
+                                            variant="label-hidden"
+                                            class="qty-input">
+                                        </lightning-input>
+                                    </td>
+                                    <td class="col-total">
+                                        <strong>
+                                            <lightning-formatted-number format-style="currency"
+                                                value={row.lineTotal}
+                                                currency-code={currencyCode}>
+                                            </lightning-formatted-number>
+                                        </strong>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                        <tbody>
+                            <tr class="total-row">
+                                <td colspan="5" class="total-label">Grand Total</td>
+                                <td class="total-value">
+                                    <lightning-formatted-number format-style="currency"
+                                        value={grandTotal}
+                                        currency-code={currencyCode}>
+                                    </lightning-formatted-number>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Step 2 Footer -->
+            <div class="configurator-footer">
+                <lightning-button
+                    label="Back"
+                    icon-name="utility:back"
+                    onclick={handleBack}>
+                </lightning-button>
+                <lightning-button
+                    label="Confirm &amp; Save"
+                    variant="brand"
+                    icon-name="utility:check"
+                    onclick={handleConfirm}
+                    disabled={isLoading}>
+                </lightning-button>
+            </div>
+        </template>
+
+    </div>
+</template>

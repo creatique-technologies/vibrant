@@ -1,0 +1,59 @@
+{
+  "project": "Vibrant",
+  "org_alias": "vscodeOrg",
+  "api_version": "66.0",
+  "last_updated": "2026-06-11T00:00",
+  "summary": {
+    "total_tasks": 2,
+    "pending_migration": 1,
+    "migrated": 0,
+    "in_progress": 0,
+    "completed": 1
+  },
+  "tasks": [
+    {
+      "id": "task-001",
+      "title": "Product Configurator Feature",
+      "status": "completed",
+      "date": "2026-06-11",
+      "description": "Multi-step LWC Quick Action for configuring products on Opportunity records. Includes custom object Product_Group__c, custom fields on Product2, Custom Metadata Type ProductDefaultMapping__mdt, Apex controller with test class, and productConfigurator LWC component.",
+      "files_created": [
+        "force-app/main/default/objects/Product_Group__c/Product_Group__c.object-meta.xml",
+        "force-app/main/default/objects/Product2/fields/Product_Group__c.field-meta.xml",
+        "force-app/main/default/objects/Product2/fields/Model__c.field-meta.xml",
+        "force-app/main/default/objects/ProductDefaultMapping__mdt/ProductDefaultMapping__mdt.object-meta.xml",
+        "force-app/main/default/objects/ProductDefaultMapping__mdt/fields/Finished_Good_Value__c.field-meta.xml",
+        "force-app/main/default/objects/ProductDefaultMapping__mdt/fields/Product_Group_Name__c.field-meta.xml",
+        "force-app/main/default/classes/ProductConfiguratorController.cls",
+        "force-app/main/default/classes/ProductConfiguratorController.cls-meta.xml",
+        "force-app/main/default/classes/ProductConfiguratorControllerTest.cls",
+        "force-app/main/default/classes/ProductConfiguratorControllerTest.cls-meta.xml",
+        "force-app/main/default/lwc/productConfigurator/productConfigurator.html",
+        "force-app/main/default/lwc/productConfigurator/productConfigurator.js",
+        "force-app/main/default/lwc/productConfigurator/productConfigurator.css",
+        "force-app/main/default/lwc/productConfigurator/productConfigurator.js-meta.xml"
+      ],
+      "files_modified": [
+        "manifest/package.xml"
+      ],
+      "notes": "Used existing Opportunity.Product_Name__c picklist field (restricted, 6 values for plant types) instead of creating a new Finished_Good__c field. ProductDefaultMapping__mdt.Finished_Good_Value__c stores matching Product_Name__c picklist values."
+    },
+    {
+      "id": 2,
+      "date": "2026-06-11",
+      "time": "00:00",
+      "category": "Profile",
+      "component_type": "Profile",
+      "component_name": "Admin",
+      "task_summary": "Updated System Administrator profile to grant full access to all Product Configurator components: Apex class access for ProductConfiguratorController and ProductConfiguratorControllerTest, full CRUD/Modify All/View All on Product_Group__c and ProductDefaultMapping__mdt, and readable+editable FLS on Opportunity.Finished_Good__c, Product2.Model__c, Product2.Product_Group__c, ProductDefaultMapping__mdt.Finished_Good_Value__c, and ProductDefaultMapping__mdt.Product_Group_Name__c.",
+      "files_affected": [
+        "force-app/main/default/profiles/Admin.profile-meta.xml"
+      ],
+      "manifest_updated": false,
+      "status": "pending_migration",
+      "doc_file": ".claude/docs/product-configurator.md",
+      "migration_notes": "Verify Opportunity.Finished_Good__c exists in org before deploying — if not, remove that fieldPermissions entry or the deploy will fail. No manual post-deploy steps required for the profile itself.",
+      "dependencies": ["task-001"]
+    }
+  ]
+}
